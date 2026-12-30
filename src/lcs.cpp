@@ -1,7 +1,7 @@
 #include "lcs.h"
 
 #include <algorithm>
-#include <chrono>
+#include <ctime>
 #include <climits>
 #include <fstream>
 #include <iomanip>
@@ -247,8 +247,7 @@ HasilLCS ujiLCS(const Akun &A, const Akun &B, int metode, double threshold) {
     hasil.dilewati = false;
     hasil.langkah = 0;
 
-    chrono::high_resolution_clock::time_point mulai =
-        chrono::high_resolution_clock::now();
+    clock_t mulai = clock();
 
     if (metode == 2) {
         hasil.panjangLCS = lcsRekursif(A.pola, A.panjang, B.pola, B.panjang,
@@ -265,10 +264,8 @@ HasilLCS ujiLCS(const Akun &A, const Akun &B, int metode, double threshold) {
         hasil.gagal = true;
     }
 
-    chrono::high_resolution_clock::time_point selesai =
-        chrono::high_resolution_clock::now();
-    chrono::duration<double, milli> durasi = selesai - mulai;
-    hasil.waktuMs = durasi.count();
+    clock_t selesai = clock();
+    hasil.waktuMs = (double)(selesai - mulai) / CLOCKS_PER_SEC * 1000.0;
 
     if (!hasil.dilewati && !hasil.gagal) {
         int totalPanjang = A.panjang + B.panjang;
